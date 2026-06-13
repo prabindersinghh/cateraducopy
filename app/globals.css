@@ -1,0 +1,732 @@
+:root {
+  --ink: #10211d;
+  --muted: #61716b;
+  --soft: #eee8dc;
+  --paper: #f8f4ea;
+  --white: #fffdf7;
+  --line: rgba(16, 33, 29, 0.14);
+  --green: #0b5f55;
+  --green-dark: #063f39;
+  --gold: #c99a3d;
+  --shadow: 0 24px 70px rgba(13, 38, 34, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--green);
+}
+
+.siteHeader {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  width: min(1240px, calc(100% - 44px));
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 10px 18px;
+  background: rgba(255, 253, 247, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+  box-shadow: 0 16px 50px rgba(11, 35, 31, 0.12);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+.brand {
+  display: inline-flex;
+  min-width: 310px;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandMark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  color: var(--white);
+  font-weight: 900;
+  background: var(--green);
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(11, 95, 85, 0.24);
+}
+
+.brand strong {
+  display: block;
+  max-width: 395px;
+  font-size: 0.95rem;
+  line-height: 1.12;
+}
+
+.brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #20332f;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+.nav a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--green);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.hero {
+  position: relative;
+  min-height: 840px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+  background:
+    linear-gradient(90deg, rgba(4, 40, 36, 0.96) 0%, rgba(4, 40, 36, 0.82) 43%, rgba(4, 40, 36, 0.36) 100%),
+    url("https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=2400&q=88") center right / cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 170px;
+  background: linear-gradient(0deg, var(--paper), rgba(248, 244, 234, 0));
+}
+
+.heroShell {
+  width: min(1240px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: 132px 0 86px;
+}
+
+.heroCopy {
+  max-width: 920px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 980px;
+  font-size: clamp(3rem, 5.1vw, 5.9rem);
+  line-height: 0.96;
+}
+
+h2 {
+  max-width: 900px;
+  font-size: clamp(2.2rem, 4.1vw, 4.6rem);
+  line-height: 1.02;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.26;
+}
+
+.heroLead {
+  max-width: 710px;
+  margin: 26px 0 0;
+  color: rgba(255, 253, 247, 0.86);
+  font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 900;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.button.primary {
+  color: var(--green-dark);
+  background: var(--white);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
+}
+
+.button.secondary {
+  color: var(--white);
+  border-color: rgba(255, 253, 247, 0.52);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.legalPills {
+  display: flex;
+  max-width: 940px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+.legalPills span {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: rgba(255, 253, 247, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  backdrop-filter: blur(10px);
+}
+
+.quickRail,
+.sectionGrid,
+.missionBand,
+.programs,
+.spotlight,
+.services,
+.impactInner,
+.footer {
+  width: min(1240px, calc(100% - 44px));
+  margin-inline: auto;
+}
+
+.quickRail {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: -54px;
+  background: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.quickRail a {
+  min-height: 164px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px;
+  border-right: 1px solid var(--line);
+}
+
+.quickRail a:last-child {
+  border-right: 0;
+}
+
+.quickRail svg {
+  color: var(--green);
+}
+
+.quickRail span {
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.quickRail p,
+.aboutCopy p,
+.missionBand p,
+.programCard li,
+.spotlight p,
+.serviceCard p,
+.commitments p,
+.footer p {
+  color: var(--muted);
+}
+
+.quickRail p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(38px, 8vw, 120px);
+  padding: 118px 0 58px;
+}
+
+.aboutCopy {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  font-size: 1.06rem;
+}
+
+.aboutCopy p {
+  margin: 0;
+}
+
+.missionBand {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.missionBand article,
+.programCard,
+.commitments article {
+  background: var(--white);
+  border: 1px solid rgba(16, 33, 29, 0.09);
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(13, 38, 34, 0.07);
+}
+
+.missionBand article {
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.missionBand svg {
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.programs,
+.services {
+  padding: 106px 0 28px;
+}
+
+.sectionHeader {
+  margin-bottom: 38px;
+}
+
+.programGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.programCard {
+  min-height: 334px;
+  padding: 26px;
+}
+
+.iconBox {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 22px;
+  color: var(--white);
+  background: var(--green);
+  border-radius: 8px;
+}
+
+.programCard ul {
+  display: grid;
+  gap: 11px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.programCard li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 9px;
+  align-items: start;
+  font-size: 0.94rem;
+}
+
+.programCard li svg {
+  margin-top: 3px;
+  color: var(--green);
+}
+
+.spotlight {
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 330px;
+  gap: 42px;
+  align-items: center;
+  margin-top: 76px;
+  padding: clamp(34px, 6vw, 72px);
+  color: var(--white);
+  background:
+    linear-gradient(90deg, rgba(6, 63, 57, 0.94), rgba(6, 63, 57, 0.76)),
+    url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2000&q=86") center / cover;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.spotlight p {
+  max-width: 700px;
+  color: rgba(255, 253, 247, 0.82);
+  font-size: 1.06rem;
+}
+
+.spotlightStats {
+  display: grid;
+  gap: 7px;
+  padding: 28px;
+  color: var(--ink);
+  background: rgba(255, 253, 247, 0.94);
+  border-radius: 8px;
+}
+
+.spotlightStats strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.spotlightStats span {
+  margin-bottom: 15px;
+  color: var(--muted);
+}
+
+.serviceStack {
+  display: grid;
+  gap: 18px;
+}
+
+.serviceCard {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 58px);
+  align-items: center;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid rgba(16, 33, 29, 0.09);
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(13, 38, 34, 0.07);
+}
+
+.serviceImage {
+  width: 100%;
+  aspect-ratio: 1.38;
+  background-position: center;
+  background-size: cover;
+  border-radius: 8px;
+}
+
+.serviceNumber {
+  display: inline-flex;
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.serviceCard h3 {
+  max-width: 560px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 3.1rem);
+}
+
+.serviceCard p {
+  max-width: 720px;
+  font-size: 1.03rem;
+}
+
+.impact {
+  margin-top: 96px;
+  color: var(--white);
+  background: var(--green-dark);
+}
+
+.impactInner {
+  padding: 92px 0;
+}
+
+.impact h2 {
+  max-width: 900px;
+}
+
+.commitments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.commitments article {
+  min-height: 160px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.commitments svg {
+  color: var(--gold);
+}
+
+.commitments p {
+  margin: 0;
+  color: rgba(255, 253, 247, 0.78);
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 46px;
+  padding: 64px 0 34px;
+}
+
+.footerBrand .brandMark {
+  box-shadow: none;
+}
+
+.footerMain p {
+  max-width: 760px;
+  margin-top: 22px;
+}
+
+.contactGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.contactGrid a {
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 16px 18px;
+  color: var(--green-dark);
+  background: var(--white);
+  border: 1px solid rgba(16, 33, 29, 0.09);
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.contactGrid a:not(:first-child) {
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  align-content: center;
+}
+
+.contactGrid span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1040px) {
+  .siteHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    min-height: 44px;
+  }
+
+  .hero {
+    min-height: 830px;
+  }
+
+  .heroShell,
+  .sectionGrid,
+  .missionBand,
+  .programGrid,
+  .spotlight,
+  .commitments,
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .quickRail {
+    grid-template-columns: 1fr;
+  }
+
+  .quickRail a {
+    min-height: 140px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quickRail a:last-child {
+    border-bottom: 0;
+  }
+
+  .serviceCard {
+    grid-template-columns: 270px 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .siteHeader {
+    top: 10px;
+    width: calc(100% - 20px);
+    padding: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brandMark {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    font-size: 0.84rem;
+  }
+
+  .brand strong {
+    font-size: 0.82rem;
+  }
+
+  .brand small {
+    font-size: 0.68rem;
+  }
+
+  .nav a {
+    min-height: 44px;
+    padding-inline: 4px;
+    font-size: 0.82rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    overflow-x: visible;
+  }
+
+  .hero {
+    min-height: 780px;
+    background-position: center;
+  }
+
+  .heroShell {
+    width: min(100% - 28px, 1240px);
+    padding: 178px 0 70px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 14vw, 4.3rem);
+  }
+
+  .heroActions,
+  .button {
+    width: 100%;
+  }
+
+  .legalPills span {
+    width: 100%;
+  }
+
+  .quickRail,
+  .sectionGrid,
+  .missionBand,
+  .programs,
+  .spotlight,
+  .services,
+  .impactInner,
+  .footer {
+    width: min(100% - 28px, 1240px);
+  }
+
+  .sectionGrid,
+  .programs,
+  .services {
+    padding-top: 78px;
+  }
+
+  .spotlight {
+    margin-top: 58px;
+    padding: 28px;
+  }
+
+  .serviceCard {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding-top: 48px;
+  }
+}
