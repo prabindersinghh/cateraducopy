@@ -59,36 +59,14 @@ a {
 
 .brand {
   display: inline-flex;
-  min-width: 310px;
   align-items: center;
   gap: 14px;
 }
 
-.brandMark {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  place-items: center;
-  color: var(--white);
-  font-weight: 900;
-  background: var(--green);
-  border-radius: 8px;
-  box-shadow: 0 14px 30px rgba(11, 95, 85, 0.24);
-}
-
-.brand strong {
+.brandLogo {
   display: block;
-  max-width: 395px;
-  font-size: 0.95rem;
-  line-height: 1.12;
-}
-
-.brand small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.74rem;
+  width: auto;
+  height: 50px;
 }
 
 .nav {
@@ -542,13 +520,17 @@ h3 {
   padding: 64px 0 34px;
 }
 
-.footerBrand .brandMark {
-  box-shadow: none;
+.footerBrand .brandLogo {
+  height: 60px;
 }
 
 .footerMain p {
   max-width: 760px;
   margin-top: 22px;
+}
+
+.footerMeta {
+  font-size: 0.86rem;
 }
 
 .contactGrid {
@@ -646,23 +628,12 @@ h3 {
     padding: 10px;
   }
 
-  .brand {
-    min-width: 0;
+  .brandLogo {
+    height: 40px;
   }
 
-  .brandMark {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
-    font-size: 0.84rem;
-  }
-
-  .brand strong {
-    font-size: 0.82rem;
-  }
-
-  .brand small {
-    font-size: 0.68rem;
+  .footerBrand .brandLogo {
+    height: 48px;
   }
 
   .nav a {

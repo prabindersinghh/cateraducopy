@@ -119,11 +119,13 @@ export default function Home() {
     <main>
       <header className="siteHeader">
         <a className="brand" href="#home" aria-label="CATR Foundation home">
-          <span className="brandMark">CATR</span>
-          <span>
-            <strong>Centre for Advanced Training & Research Foundation</strong>
-            <small>Training. Research. Community Advancement.</small>
-          </span>
+          <img
+            className="brandLogo"
+            src="/catrf-logo.png"
+            width={1414}
+            height={372}
+            alt="CATRF — Centre for Advanced Training & Research Foundation"
+          />
         </a>
         <nav className="nav" aria-label="Primary navigation">
           {navItems.map((item) => (
@@ -316,15 +318,22 @@ export default function Home() {
       <footer id="contact" className="footer">
         <div className="footerMain">
           <a className="brand footerBrand" href="#home" aria-label="CATR Foundation home">
-            <span className="brandMark">CATR</span>
-            <span>
-              <strong>Centre for Advanced Training & Research Foundation</strong>
-              <small>Company limited by shares | Section 8</small>
-            </span>
+            <img
+              className="brandLogo"
+              src="/catrf-logo.png"
+              width={1414}
+              height={372}
+              alt="CATRF — Centre for Advanced Training & Research Foundation"
+            />
           </a>
           <p>
             Registered office: Capital ESDI, Pvt Obt Bldg, Opposite Banglow No.
             4, Itanagar, Papum Pare - 791111, Arunachal Pradesh.
+          </p>
+          <p className="footerMeta">
+            Company limited by shares, licensed under Section 8 of the Companies
+            Act, 2013. Promoted by founding directors Ajay Kumar Arya & Meena
+            Gyadi.
           </p>
         </div>
         <div className="contactGrid">

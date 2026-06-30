@@ -26,6 +26,7 @@ playwright-report
 # local source/reference documents, not required for deployment
 *.pdf
 textscrapped.md
+WhatsApp Image*
 
 # system files
 .DS_Store

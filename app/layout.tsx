@@ -15,9 +15,21 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://catredu.com"),
   title: "Centre for Advanced Training & Research Foundation",
   description:
-    "A Section 8 foundation advancing skill development, vocational education, entrepreneurship, digital learning and community advancement across India."
+    "A Section 8 foundation advancing skill development, vocational education, entrepreneurship, digital learning and community advancement across India.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png"
+  },
+  openGraph: {
+    title: "Centre for Advanced Training & Research Foundation",
+    description:
+      "A Section 8 foundation advancing skill development, vocational education, entrepreneurship, digital learning and community advancement across India.",
+    images: ["/catrf-logo.png"],
+    type: "website"
+  }
 };
 
 export default function RootLayout({
