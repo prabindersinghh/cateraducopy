@@ -1,124 +1,115 @@
 import {
+  ArrowRight,
   ArrowUpRight,
-  BookOpenCheck,
-  BriefcaseBusiness,
   Building2,
-  CalendarDays,
-  CircleCheck,
   GraduationCap,
-  Handshake,
   HeartHandshake,
-  Landmark,
-  Leaf,
   MapPin,
-  MonitorSmartphone,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  Sprout,
-  UsersRound
+  Menu
 } from "lucide-react";
 
-const navItems = ["About", "Programs", "Services", "Impact", "Contact"];
+const navItems = [
+  { label: "Foundation", href: "#about" },
+  { label: "Mandate", href: "#mandate" },
+  { label: "Programs", href: "#programs" },
+  { label: "Governance", href: "#governance" },
+  { label: "Contact", href: "#contact" }
+];
 
-const programDomains = [
+const domains = [
   {
-    title: "Skill Development & Vocational Education",
-    icon: GraduationCap,
-    points: [
-      "Technical trades and construction skills",
-      "Hospitality, tourism, retail and marketing",
-      "Industry-oriented certification courses",
-      "Apprenticeship and self-employment training"
-    ]
+    name: "Skill Development & Vocational Education",
+    detail:
+      "Technical trades, certification courses, apprenticeships and self-employment training."
   },
   {
-    title: "IT & Digital Literacy",
-    icon: MonitorSmartphone,
-    points: [
-      "Computer fundamentals and digital tools",
-      "Modern online learning methodologies",
-      "Digital entrepreneurship support",
-      "Technology-enabled capacity building"
-    ]
+    name: "IT & Digital Literacy",
+    detail:
+      "Computer fundamentals, digital tools and modern online learning for a connected workforce."
   },
   {
-    title: "Healthcare & Paramedical",
-    icon: HeartHandshake,
-    points: [
-      "Healthcare and paramedical training pathways",
-      "Health and nutrition development programs",
-      "Community wellness awareness",
-      "Capacity building for public benefit"
-    ]
+    name: "Healthcare & Paramedical",
+    detail:
+      "Paramedical pathways, health and nutrition programmes and community wellness."
   },
   {
-    title: "Agriculture & Allied Activities",
-    icon: Sprout,
-    points: [
-      "Rural livelihood development",
-      "Agriculture and natural resource awareness",
-      "Community training programs",
-      "Field studies and development initiatives"
-    ]
+    name: "Agriculture & Allied Activities",
+    detail:
+      "Rural livelihoods, natural-resource awareness and field-based development work."
   },
   {
-    title: "Green Energy & Sustainability",
-    icon: Leaf,
-    points: [
-      "Renewable energy awareness",
-      "Environmental sustainability training",
-      "Water resource support initiatives",
-      "Community-level development interventions"
-    ]
+    name: "Hospitality & Tourism",
+    detail:
+      "Service, tourism and front-of-house skills for a growing regional economy."
   },
   {
-    title: "Entrepreneurship & Startups",
-    icon: BriefcaseBusiness,
-    points: [
-      "Startup initiatives and incubation support",
-      "Business mentoring for young founders",
-      "Financial literacy for women empowerment",
-      "Placement drives and job fairs"
-    ]
+    name: "Retail & Marketing",
+    detail:
+      "Customer-facing, sales and market-readiness training for first jobs and enterprise."
+  },
+  {
+    name: "Construction & Technical Trades",
+    detail:
+      "Site-ready technical skills and industry-oriented trade certification."
+  },
+  {
+    name: "Green Energy & Sustainability",
+    detail:
+      "Renewable energy awareness, water resources and environmental programmes."
   }
 ];
 
-const services = [
+const pillars = [
   {
-    title: "Training Institutes & Courses",
-    image:
-      "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=85",
-    description:
-      "Establishing and managing programs for vocational education, skill development, certifications and capacity building."
+    title: "Training Institutes & Certification",
+    icon: GraduationCap,
+    body: "We establish and run institutes for vocational education and capacity building, with industry-oriented certification delivered alongside Government bodies, Sector Skill Councils and the NSDC."
   },
   {
     title: "Employment & Entrepreneurship",
-    image:
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85",
-    description:
-      "Placement drives, job fairs, apprenticeship programs, startup mentoring and self-employment training for youth."
+    icon: Building2,
+    body: "Placement drives, job fairs and apprenticeships connect learners to work, while incubation and mentoring help young founders and women entrepreneurs begin."
   },
   {
     title: "CSR & Community Development",
-    image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85",
-    description:
-      "Government-funded schemes, CSR projects, awareness campaigns and development interventions in education, health, environment and livelihoods."
+    icon: HeartHandshake,
+    body: "We carry out government-funded schemes and CSR projects across education, health, environment and livelihoods for rural and underprivileged communities."
   }
 ];
 
+const facts = [
+  { value: "2026", label: "Incorporated under the Companies Act, 2013" },
+  { value: "Whole of India", label: "Geographic mandate set by the charter" },
+  { value: "Section 8", label: "Non-profit, public-benefit licence" },
+  { value: "8 domains", label: "Of training and development" }
+];
+
+const record = [
+  { term: "Legal form", value: "Company limited by shares · Section 8" },
+  { term: "Corporate identity no.", value: "U88900AR2026NPL014390" },
+  { term: "Section 8 licence", value: "181989" },
+  { term: "Date of incorporation", value: "17 March 2026" },
+  { term: "Registered office", value: "Itanagar, Papum Pare, Arunachal Pradesh" },
+  { term: "Authorised capital", value: "₹10,000 · 1,000 equity shares" },
+  { term: "Founding directors", value: "Ajay Kumar Arya · Meena Gyadi" }
+];
+
 const commitments = [
-  "Collaborate with academic, research, government, NGO and community institutions.",
-  "Serve as a resource centre for guidance, counselling and knowledge sharing.",
-  "Engage skilled professionals, advisors, volunteers and interns for foundation objects."
+  "Collaborate with academic, research, government, NGO and community institutions on projects and action research.",
+  "Serve as a resource centre for guidance, counselling and the sharing of knowledge.",
+  "Engage skilled professionals, advisors, volunteers and interns in pursuit of the Foundation’s objects."
 ];
 
 export default function Home() {
   return (
     <main>
+      <div className="utilityBar">
+        <span>Registered Section 8 Non-Profit · Government of India</span>
+        <span className="mono">CIN&nbsp;·&nbsp;U88900AR2026NPL014390</span>
+      </div>
+
       <header className="siteHeader">
-        <a className="brand" href="#home" aria-label="CATR Foundation home">
+        <a className="brand" href="#home" aria-label="CATRF home">
           <img
             className="brandLogo"
             src="/catrf-logo.png"
@@ -129,230 +120,277 @@ export default function Home() {
         </a>
         <nav className="nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`}>
-              {item}
+            <a key={item.label} href={item.href}>
+              {item.label}
             </a>
           ))}
+          <a className="navCta" href="#contact">
+            Partner with us <ArrowRight size={15} />
+          </a>
         </nav>
+        <details className="mobileNav">
+          <summary aria-label="Open menu">
+            <Menu size={22} />
+          </summary>
+          <div className="mobileNavSheet">
+            {navItems.map((item) => (
+              <a key={item.label} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+            <a className="mobileNavCta" href="#contact">
+              Partner with us <ArrowRight size={15} />
+            </a>
+          </div>
+        </details>
       </header>
 
       <section id="home" className="hero">
+        <div className="heroGrid" aria-hidden="true" />
+        <img
+          className="heroEmblem"
+          src="/emblem-white.png"
+          width={512}
+          height={512}
+          alt=""
+          aria-hidden="true"
+        />
         <div className="heroShell">
           <div className="heroCopy">
-            <p className="eyebrow">
-              <Sparkles size={16} /> Section 8 Foundation | Incorporated 17 March 2026
+            <p className="eyebrow eyebrowOnDark">
+              Section 8 Foundation · Est. 2026 · Arunachal Pradesh, India
             </p>
-            <h1>Centre for Advanced Training & Research Foundation</h1>
+            <h1>
+              Skills, livelihoods and research for the talent India
+              <span className="accentWord"> hasn’t reached yet.</span>
+            </h1>
             <p className="heroLead">
-              A public-benefit foundation advancing skill development,
-              vocational education, entrepreneurship, digital learning and
-              community-focused research across India.
+              The Centre for Advanced Training &amp; Research Foundation is a
+              public-benefit institution advancing vocational education,
+              entrepreneurship, digital literacy and applied research — for
+              youth, women and marginalized communities across the country.
             </p>
             <div className="heroActions">
-              <a className="button primary" href="#programs">
-                Explore Programs <ArrowUpRight size={18} />
+              <a className="button primary" href="#mandate">
+                Explore the mandate <ArrowUpRight size={18} />
               </a>
-              <a className="button secondary" href="#contact">
-                Partner With Us <Handshake size={18} />
+              <a className="button ghost" href="#contact">
+                Partner with us
               </a>
-            </div>
-            <div className="legalPills" aria-label="Foundation registration details">
-              <span>
-                <ShieldCheck size={18} /> CIN U88900AR2026NPL014390
-              </span>
-              <span>Section 8 licence no. 181989</span>
-              <span>Objects extend to the whole of India</span>
             </div>
           </div>
+          <dl className="heroCreds">
+            <div>
+              <dt>Incorporated</dt>
+              <dd className="mono">17 March 2026</dd>
+            </div>
+            <div>
+              <dt>Section 8 licence</dt>
+              <dd className="mono">No. 181989</dd>
+            </div>
+            <div>
+              <dt>Mandate</dt>
+              <dd className="mono">Whole of India</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="quickRail" aria-label="Featured foundation work">
-        <a href="#programs">
-          <CalendarDays size={24} />
-          <span>Online Events</span>
-          <p>Flexible training in IT, digital literacy, healthcare, agriculture and green energy.</p>
-        </a>
-        <a href="#programs">
-          <UsersRound size={24} />
-          <span>Offline Events</span>
-          <p>Field-ready workshops, seminars, conferences and awareness programs.</p>
-        </a>
-        <a href="#services">
-          <BookOpenCheck size={24} />
-          <span>Research & Consultancy</span>
-          <p>Development projects, studies, action research and institutional collaboration.</p>
-        </a>
-      </section>
-
-      <section id="about" className="about sectionGrid">
-        <div className="sectionKicker">
-          <p className="eyebrow">About the Foundation</p>
-          <h2>Practical education with a public-benefit mandate.</h2>
+      <section id="about" className="about reveal">
+        <div className="aboutHead">
+          <p className="eyebrow">The Foundation</p>
+          <h2>
+            An institution built on a public charter, not private gain.
+          </h2>
         </div>
-        <div className="aboutCopy">
+        <div className="aboutBody">
           <p>
-            The Foundation is incorporated under the Companies Act, 2013 as a
-            company limited by shares and licensed under Section 8. Its objects
-            focus on promoting, establishing and managing training institutions
-            for skill development, vocational training, entrepreneurship
-            development and capacity building.
+            CATRF is incorporated under the Companies Act, 2013 and licensed
+            under Section 8 as a non-profit company. Its objects focus on
+            promoting, establishing and managing institutions for skill
+            development, vocational training, entrepreneurship and capacity
+            building — work directed at youth, women, the unemployed and
+            communities the formal economy reaches last.
           </p>
           <p>
-            The Foundation works for youth, women, unemployed persons and
-            marginalized communities through education, livelihood training,
-            digital learning, innovation, awareness programs and community
-            development initiatives.
+            Founded by <strong>Ajay Kumar Arya</strong> and{" "}
+            <strong>Meena Gyadi</strong>, the Foundation pairs practical
+            education with applied research, digital learning and community
+            development, and collaborates with government, academic and civil
+            institutions to deliver it at scale.
           </p>
+          <figure className="charterQuote">
+            <blockquote>
+              “The income and property of the company shall be applied solely
+              for the promotion of its objects.”
+            </blockquote>
+            <figcaption className="mono">
+              — Memorandum of Association, Clause 5
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="missionBand">
-        <article>
-          <Landmark size={28} />
-          <p className="eyebrow">Vision</p>
-          <h3>Accessible excellence for every learner.</h3>
-          <p>
-            To become a trusted platform for training, research, innovation and
-            livelihood advancement, helping people build future-ready skills with
-            dignity and confidence.
+      <section id="mandate" className="mandate reveal">
+        <div className="sectionHead">
+          <p className="eyebrow">What we do</p>
+          <h2>Eight domains of training and development.</h2>
+          <p className="sectionLede">
+            Drawn directly from the Foundation’s charter — the sectors in which
+            we train, certify and create work.
           </p>
-        </article>
-        <article>
-          <Building2 size={28} />
-          <p className="eyebrow">Mission</p>
-          <h3>Learning that creates opportunity.</h3>
-          <p>
-            To deliver industry-oriented education, promote employment,
-            strengthen entrepreneurship, collaborate with institutions and
-            implement programs that support communities.
-          </p>
-        </article>
+        </div>
+        <ol className="domainList">
+          {domains.map((domain, index) => (
+            <li key={domain.name} className="domainRow">
+              <span className="domainIndex mono">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{domain.name}</h3>
+              <p>{domain.detail}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section id="programs" className="programs">
-        <div className="sectionHeader">
-          <p className="eyebrow">Domains of Excellence</p>
-          <h2>Training pathways shaped around skill, livelihood and development.</h2>
+      <section id="programs" className="programs reveal">
+        <div className="sectionHead">
+          <p className="eyebrow">How we deliver</p>
+          <h2>Three ways the charter becomes work on the ground.</h2>
         </div>
-        <div className="programGrid">
-          {programDomains.map((domain) => {
-            const Icon = domain.icon;
+        <div className="pillarGrid">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
             return (
-              <article key={domain.title} className="programCard">
-                <span className="iconBox">
-                  <Icon size={24} />
+              <article key={pillar.title} className="pillarCard">
+                <span className="pillarIcon">
+                  <Icon size={22} strokeWidth={1.75} />
                 </span>
-                <h3>{domain.title}</h3>
-                <ul>
-                  {domain.points.map((point) => (
-                    <li key={point}>
-                      <CircleCheck size={16} /> {point}
-                    </li>
-                  ))}
-                </ul>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.body}</p>
               </article>
             );
           })}
         </div>
       </section>
 
-      <section className="spotlight">
-        <div>
-          <p className="eyebrow">Summer Training / Internship & Research Projects</p>
-          <h2>Hands-on learning for real-world capability.</h2>
-          <p>
-            Live workshops, project guidance, internships, seminars and
-            community programs connect learners with practical skills,
-            meaningful career pathways and local impact.
-          </p>
-        </div>
-        <div className="spotlightStats">
-          <strong>2026</strong>
-          <span>Year of incorporation</span>
-          <strong>1000</strong>
-          <span>Equity shares in foundation capital</span>
-          <strong>India</strong>
-          <span>Objects extend nationwide</span>
-        </div>
-      </section>
-
-      <section id="services" className="services">
-        <div className="sectionHeader">
-          <p className="eyebrow">Our Services</p>
-          <h2>Education, research support and community development under one roof.</h2>
-        </div>
-        <div className="serviceStack">
-          {services.map((service, index) => (
-            <article key={service.title} className="serviceCard">
-              <div
-                className="serviceImage"
-                style={{ backgroundImage: `url(${service.image})` }}
-                aria-hidden="true"
-              />
-              <div>
-                <span className="serviceNumber">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </div>
-            </article>
+      <section className="factBand reveal">
+        <div className="factInner">
+          {facts.map((fact) => (
+            <div key={fact.value} className="factItem">
+              <strong>{fact.value}</strong>
+              <span>{fact.label}</span>
+            </div>
           ))}
         </div>
       </section>
 
-      <section id="impact" className="impact">
-        <div className="impactInner">
-          <p className="eyebrow">Foundation Commitments</p>
-          <h2>Built for collaboration, accountability and public benefit.</h2>
-          <div className="commitments">
+      <section id="governance" className="governance reveal">
+        <div className="govHead">
+          <p className="eyebrow">Governance &amp; record</p>
+          <h2>Accountable by charter, on the public record.</h2>
+          <p className="sectionLede">
+            A Section 8 company is bound to apply every rupee to its objects.
+            These are the particulars on file with the Registrar of Companies.
+          </p>
+          <div className="commitList">
             {commitments.map((commitment) => (
-              <article key={commitment}>
-                <CircleCheck size={18} />
-                <p>{commitment}</p>
-              </article>
+              <p key={commitment}>{commitment}</p>
             ))}
+          </div>
+        </div>
+        <dl className="recordTable">
+          {record.map((row) => (
+            <div key={row.term} className="recordRow">
+              <dt>{row.term}</dt>
+              <dd className="mono">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="contact" className="cta reveal">
+        <div className="ctaInner">
+          <div>
+            <p className="eyebrow eyebrowOnDark">Partner with the Foundation</p>
+            <h2>
+              For government, CSR and institutional partners ready to build.
+            </h2>
+            <p className="ctaLede">
+              We work with ministries, sector skill councils, corporates and
+              community organisations to design, fund and run programmes. Tell
+              us what you want to build.
+            </p>
+          </div>
+          <div className="ctaContacts">
+            <a href="mailto:director@catredu.com">
+              <span>Email the director</span>
+              <strong className="mono">director@catredu.com</strong>
+            </a>
+            <a href="tel:+918887565470">
+              <span>Call us</span>
+              <strong className="mono">+91 88875 65470</strong>
+            </a>
           </div>
         </div>
       </section>
 
-      <footer id="contact" className="footer">
-        <div className="footerMain">
-          <a className="brand footerBrand" href="#home" aria-label="CATR Foundation home">
+      <footer className="footer">
+        <div className="footerTop">
+          <div className="footerBrandCol">
             <img
-              className="brandLogo"
+              className="footerLogo"
               src="/catrf-logo.png"
               width={1414}
               height={372}
               alt="CATRF — Centre for Advanced Training & Research Foundation"
             />
-          </a>
+            <p>
+              A public-benefit foundation advancing skills, livelihoods and
+              research across India.
+            </p>
+          </div>
+          <div className="footerCols">
+            <div>
+              <h4>Foundation</h4>
+              {navItems.map((item) => (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div>
+              <h4>Registered office</h4>
+              <p className="footerAddr">
+                Capital ESDI, Pvt Obt Bldg, Opposite Banglow No. 4, Itanagar,
+                Papum Pare — 791111, Arunachal Pradesh.
+              </p>
+              <a
+                href="https://maps.google.com/?q=Itanagar%2C%20Arunachal%20Pradesh"
+                target="_blank"
+                rel="noreferrer"
+                className="footerMapLink"
+              >
+                <MapPin size={15} /> View on map
+              </a>
+            </div>
+            <div>
+              <h4>Contact</h4>
+              <a href="mailto:director@catredu.com">director@catredu.com</a>
+              <a href="tel:+918887565470">+91 88875 65470</a>
+            </div>
+          </div>
+        </div>
+        <div className="footerBase">
+          <p className="mono">
+            CIN U88900AR2026NPL014390 · Section 8 Licence 181989 · Company
+            limited by shares
+          </p>
           <p>
-            Registered office: Capital ESDI, Pvt Obt Bldg, Opposite Banglow No.
-            4, Itanagar, Papum Pare - 791111, Arunachal Pradesh.
-          </p>
-          <p className="footerMeta">
-            Company limited by shares, licensed under Section 8 of the Companies
-            Act, 2013. Promoted by founding directors Ajay Kumar Arya & Meena
-            Gyadi.
+            © 2026 Centre for Advanced Training &amp; Research Foundation. All
+            rights reserved.
           </p>
         </div>
-        <div className="contactGrid">
-          <a href="mailto:director@catredu.com">
-            <span>Email</span>
-            director@catredu.com
-          </a>
-          <a href="tel:+918887565470">
-            <Phone size={18} />
-            +91-8887565470
-          </a>
-          <a href="https://maps.google.com/?q=Itanagar%2C%20Arunachal%20Pradesh" target="_blank">
-            <MapPin size={18} />
-            Itanagar, Arunachal Pradesh
-          </a>
-        </div>
-        <p className="copyright">
-          © 2026 Centre for Advanced Training & Research Foundation. All rights reserved.
-        </p>
       </footer>
     </main>
   );
