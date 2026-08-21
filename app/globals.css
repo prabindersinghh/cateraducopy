@@ -194,6 +194,49 @@ p {
   transform: translateY(-1px);
 }
 
+.nav a.navSpecial {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  color: var(--saffron);
+  background: rgba(228, 132, 43, 0.09);
+  border: 1px solid rgba(228, 132, 43, 0.45);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav a.navSpecial::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--saffron);
+}
+
+.nav a.navSpecial::after {
+  display: none;
+}
+
+.nav a.navSpecial:hover,
+.nav a.navSpecial:focus-visible {
+  color: var(--navy-900);
+  background: var(--saffron);
+}
+
+.nav a.navSpecial:hover::before,
+.nav a.navSpecial:focus-visible::before {
+  background: var(--navy-900);
+}
+
+.mobileNavSheet a.navSpecial {
+  color: var(--saffron);
+  font-weight: 600;
+  background: rgba(228, 132, 43, 0.08);
+  border: 1px solid rgba(228, 132, 43, 0.35);
+}
+
 .mobileNav {
   display: none;
 }
@@ -801,6 +844,227 @@ p {
   font-size: 0.78rem;
 }
 
+/* ---------- Institutions (home announcement) ---------- */
+.institution {
+  width: var(--container);
+  margin-inline: auto;
+  padding-bottom: var(--section-y);
+}
+
+.institutionPanel {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(34px, 5vw, 60px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--saffron);
+  border-radius: var(--radius);
+  box-shadow: 0 44px 96px -64px rgba(17, 27, 56, 0.6);
+}
+
+.institutionCopy h2 {
+  font-size: clamp(1.8rem, 2.9vw, 2.65rem);
+}
+
+.institutionLede {
+  margin-top: 20px;
+  color: var(--slate);
+  font-size: 1.06rem;
+}
+
+.institutionLede strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.institutionCopy .button {
+  margin-top: 30px;
+}
+
+.institutionCourses {
+  padding: clamp(22px, 3vw, 30px);
+  background: rgba(21, 36, 79, 0.045);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.institutionCoursesHead {
+  margin: 0 0 6px;
+  color: var(--slate-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.institutionCourses ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.institutionCourses li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--navy-700);
+  font-size: 0.94rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.institutionCourses li:last-child {
+  border-bottom: 0;
+}
+
+.institutionCourses li .mono {
+  color: var(--saffron);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* ---------- Potential Coaching page ---------- */
+.heroCompact .heroShell {
+  padding: clamp(64px, 9vw, 112px) 0 clamp(36px, 5vw, 56px);
+}
+
+.coursesSection {
+  width: var(--container);
+  margin-inline: auto;
+  padding-block: var(--section-y);
+}
+
+.courseList {
+  display: grid;
+  gap: 18px;
+}
+
+.courseCard {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(26px, 3.2vw, 40px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 70px -54px rgba(17, 27, 56, 0.55);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.courseCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(228, 132, 43, 0.4);
+  box-shadow: 0 36px 80px -48px rgba(17, 27, 56, 0.5);
+}
+
+.courseIndex {
+  padding-top: 5px;
+  color: var(--saffron);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.courseMeta {
+  margin-bottom: 10px;
+  color: var(--slate-light);
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.courseCard h3 {
+  color: var(--navy-700);
+  font-size: 1.5rem;
+}
+
+.courseDetail {
+  max-width: 760px;
+  margin-top: 12px;
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+.courseChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.courseChips span {
+  padding: 5px 12px;
+  color: var(--navy-700);
+  background: rgba(21, 36, 79, 0.06);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.deptBand {
+  color: #fff;
+  background: var(--navy-800);
+}
+
+.deptShell {
+  width: var(--container);
+  margin-inline: auto;
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+.deptBand h2 {
+  color: #fff;
+  font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+}
+
+.deptGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(36px, 4vw, 52px);
+}
+
+.supportSection {
+  width: var(--container);
+  margin-inline: auto;
+  padding-block: var(--section-y);
+}
+
+.supportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.supportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--saffron);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.supportLink:hover,
+.supportLink:focus-visible {
+  color: var(--amber);
+}
+
+.ctaHours {
+  margin-top: 18px;
+  color: rgba(233, 238, 248, 0.6);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.ctaInlineLink {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Motion ---------- */
 .heroCopy > *,
 .heroCreds {
@@ -839,11 +1103,33 @@ p {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .nav {
+    gap: 20px;
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 1000px) {
+  .nav {
+    display: none;
+  }
+
+  .mobileNav {
+    display: block;
+  }
+
   .about,
   .governance,
-  .ctaInner {
+  .ctaInner,
+  .institutionPanel,
+  .supportGrid {
     grid-template-columns: 1fr;
+  }
+
+  .deptGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 0;
   }
 
   .aboutHead h2 {
@@ -909,7 +1195,17 @@ p {
     grid-column: 2;
   }
 
-  .factInner {
+  .courseCard {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .courseIndex {
+    padding-top: 0;
+  }
+
+  .factInner,
+  .deptGrid {
     grid-template-columns: 1fr;
     gap: 26px;
   }
